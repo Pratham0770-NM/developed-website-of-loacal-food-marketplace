@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Food Marketplace</title>
+<style>
+/* Background with trees and plants */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #13391e;
+  margin: 0; 
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Nature background with trees and plants */
+.nature-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(to bottom, #87CEEB, #E0F7E9);
+}
+
+/* Tree elements */
+.tree {
+  position: absolute;
+  bottom: 0;
+  z-index: -1;
+}
+
+.tree-1 {
+  left: 5%;
+  height: 250px;
+  width: 120px;
+  background: linear-gradient(to right, #8B4513 20px, transparent 20px),
+              linear-gradient(to left, #8B4513 20px, transparent 20px);
+  border-radius: 10px 10px 0 0;
+}
+
+.tree-1::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  left: -40px;
+  width: 200px;
+  height: 150px;
+  background: #2E8B57;
+  border-radius: 100px 100px 50px 50px;
+  box-shadow: 0 0 20px rgba(46, 139, 87, 0.5);
+}
+
+.tree-2 {
+  right: 10%;
+  height: 300px;
+  width: 150px;
+  background: linear-gradient(to right, #654321 25px, transparent 25px),
+              linear-gradient(to left, #654321 25px, transparent 25px);
+  border-radius: 15px 15px 0 0;
+}
+
+.tree-2::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  left: -50px;
+  width: 250px;
+  height: 180px;
+  background: #3CB371;
+  border-radius: 120px 120px 60px 60px;
+  box-shadow: 0 0 25px rgba(60, 179, 113, 0.5);
+}
+
+/* Small plants and bushes */
+.plant {
+  position: absolute;
+  bottom: 0;
+  z-index: -1;
+}
+
+.plant-1 {
+  left: 15%;
+  width: 80px;
+  height: 60px;
+  background: #32CD32;
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 0 15px rgba(50, 205, 50, 0.4);
+}
+
+.plant-2 {
+  right: 20%;
+  width: 100px;
+  height: 70px;
+  background: #228B22;
+  border-radius: 50px 50px 0 0;
+  box-shadow: 0 0 15px rgba(34, 139, 34, 0.4);
+}
+
+.plant-3 {
+  left: 30%;
+  width: 60px;
+  height: 50px;
+  background: #7CFC00;
+  border-radius: 30px 30px 0 0;
+  box-shadow: 0 0 10px rgba(124, 252, 0, 0.4);
+}
+
+/* Sun */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 15%;
+  width: 80px;
+  height: 80px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #FFA500, 0 0 80px #FF8C00;
+  z-index: -1;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.cloud-1 {
+  top: 20%;
+  left: 10%;
+  width: 120px;
+  height: 40px;
+  box-shadow: 
+    20px 15px 0 10px white,
+    -20px 15px 0 10px white;
+}
+
+.cloud-2 {
+  top: 15%;
+  right: 20%;
+  width: 100px;
+  height: 35px;
+  box-shadow: 
+    15px 10px 0 8px white,
+    -15px 10px 0 8px white;
+}
+
+/* Container styles */
+.container {
+  max-width: 800px; 
+  margin: 50px auto; 
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.9); 
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.role-options button, button {
+  margin: 10px; 
+  padding: 10px 20px;
+  border-radius: 8px; 
+  border: none;
+  background: #4caf50; 
+  color: #fff; 
+  cursor: pointer;
+  transition:0.3s;
+}
+
+.role-options button:hover, button:hover { 
+  background:#2e7d32; 
+  transform: translateY(-2px);
+}
+
+input, textarea { 
+  width: 90%; 
+  padding: 8px; 
+  margin: 5px 0; 
+  border-radius: 8px; 
+  border:1px solid #ccc; 
+  background: rgba(255, 255, 255, 0.8);
+}
+
+textarea { 
+  resize: vertical; 
+}
+
+.logout-btn { 
+  float: right; 
+  background: #ff6600; 
+}
+
+.profiles-grid { 
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:15px; 
+  justify-content:center; 
+  margin-top:15px; 
+}
+
+.profile-card { 
+  background:#f8f8f8; 
+  padding:15px; 
+  border-radius:12px; 
+  width:250px; 
+  box-shadow:0 6px 15px rgba(0,0,0,0.15); 
+  transition:0.3s; 
+  position:relative;
+}
+.profile-card:hover { 
+  transform: scale(1.05); 
+}
+
+.profile-card img { 
+  width:100%; 
+  height:150px; 
+  object-fit:cover; 
+  border-radius:12px; 
+  margin-bottom:10px; 
+}
+
+.profile-card button { 
+  background:red; 
+  color:#fff; 
+  border:none; 
+  padding:5px 10px; 
+  border-radius:8px; 
+  margin-top:5px; 
+  cursor:pointer; 
+}
+
+.product-fields input, #prodImage { 
+  width: 48%; 
+  margin: 5px 1%; 
+}
+
+/* Review section styles */
+.review-section {
+  margin-top: 15px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+}
+
+.review-item {
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.review-form {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.rating {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.rating span {
+  font-size: 24px;
+  cursor: pointer;
+  color: #ccc;
+  margin: 0 2px;
+}
+
+.rating span.active {
+  color: #ffc107;
+}
+
+.date-availability {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.date-availability input {
+  width: 48%;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.close-btn {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Product selection dropdown */
+.product-select {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<!-- Nature Background Elements -->
+<div class="nature-background">
+  <div class="sun"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="tree tree-1"></div>
+  <div class="tree tree-2"></div>
+  <div class="plant plant-1"></div>
+  <div class="plant plant-2"></div>
+  <div class="plant plant-3"></div>
+</div>
+
+<!-- LOGIN SECTION -->
+<section id="loginSection" class="container">
+    <h1>🌾 Local Food Marketplace</h1>
+    <p>Select role to login/sign-up:</p>
+    <div class="role-options">
+        <button onclick="showLoginForm('farmer')">Farmer Login / Sign Up</button>
+        <button onclick="showLoginForm('buyer')">Buyer Login / Sign Up</button>
+        <button onclick="showLoginForm('admin')">Admin Login</button>
+    </div>
+
+    <form id="loginForm" style="display:none;">
+        <input type="text" id="loginUsername" placeholder="Enter Username" required>
+        <input type="password" id="loginPassword" placeholder="Enter Password" required>
+        <button type="submit">Login / Sign Up</button>
+        <p id="loginMsg" style="color:red;"></p>
+    </form>
+</section>
+
+<!-- DASHBOARD SECTION -->
+<section id="dashboard" class="container" style="display:none;">
+    <h2 id="welcomeText"></h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <!-- Farmer Dashboard -->
+    <div id="farmerDashboard" class="dashboard-section" style="display:none;">
+        <h3>👨‍🌾 Farmer Dashboard</h3>
+        <form id="farmerForm">
+            <input type="text" id="farmerName" placeholder="Farmer Name" required>
+            <input type="text" id="farmerPhone" placeholder="Phone Number" required>
+            <input type="text" id="farmerLocation" placeholder="Location" required>
+            <input type="text" id="farmerDelivery" placeholder="Delivery Zone Area" required>
+            <h4>Add Products</h4>
+            <div id="productList"></div>
+            <div class="product-fields">
+                <input type="text" id="prodName" placeholder="Product Name">
+                <input type="number" id="prodPrice" placeholder="Price">
+                <input type="number" id="prodQty" placeholder="Quantity">
+                <input type="text" id="prodUnit" placeholder="Unit (kg/dozen)">
+                <div class="date-availability">
+                    <input type="date" id="prodAvailableFrom" placeholder="Available From">
+                    <input type="date" id="prodAvailableTo" placeholder="Available To">
+                </div>
+                <input type="file" id="prodImage" accept="image/*">
+                <button type="button" id="addProdBtn">+ Add Product</button>
+            </div>
+            <button type="submit">Save Profile</button>
+        </form>
+        <h3>Buyer Profiles</h3>
+        <input type="text" id="searchBuyer" placeholder="Search Buyers or Products">
+        <div id="buyerProfiles" class="profiles-grid"></div>
+    </div>
+
+    <!-- Buyer Dashboard -->
+    <div id="buyerDashboard" class="dashboard-section" style="display:none;">
+        <h3>🛒 Buyer Dashboard</h3>
+        <form id="buyerForm">
+            <input type="text" id="buyerName" placeholder="Buyer Name" required>
+            <input type="text" id="buyerPhone" placeholder="Phone Number" required>
+            <input type="text" id="buyerLocation" placeholder="Location" required>
+            <input type="text" id="buyerDelivery" placeholder="Delivery Zone Area" required>
+            <textarea id="buyerProducts" placeholder="Products Wanted (comma separated)" required></textarea>
+            <button type="submit">Save Profile</button>
+        </form>
+        <h3>Farmer Profiles</h3>
+        <input type="text" id="searchFarmer" placeholder="Search Farmers or Products">
+        <div id="farmerProfiles" class="profiles-grid"></div>
+    </div>
+</section>
+
+<!-- Review Modal -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('reviewModal')">&times;</span>
+        <div id="reviewModalContent"></div>
+    </div>
+</div>
+
+<script>
+let farmers = JSON.parse(localStorage.getItem("farmers") || "[]");
+let buyers = JSON.parse(localStorage.getItem("buyers") || "[]");
+let reviews = JSON.parse(localStorage.getItem("reviews") || "[]");
+let tempProducts = [];
+let currentUser = null;
+let currentRole = "";
+
+// Elements
+const loginSection = document.getElementById("loginSection");
+const loginForm = document.getElementById("loginForm");
+const loginUsername = document.getElementById("loginUsername");
+const loginPassword = document.getElementById("loginPassword");
+const loginMsg = document.getElementById("loginMsg");
+
+const dashboard = document.getElementById("dashboard");
+const welcomeText = document.getElementById("welcomeText");
+const farmerDashboard = document.getElementById("farmerDashboard");
+const buyerDashboard = document.getElementById("buyerDashboard");
+
+const farmerForm = document.getElementById("farmerForm");
+const addProdBtn = document.getElementById("addProdBtn");
+const productList = document.getElementById("productList");
+
+const buyerForm = document.getElementById("buyerForm");
+const buyerNameInput = document.getElementById("buyerName");
+const buyerPhoneInput = document.getElementById("buyerPhone");
+const buyerLocationInput = document.getElementById("buyerLocation");
+const buyerDeliveryInput = document.getElementById("buyerDelivery");
+const buyerProductsInput = document.getElementById("buyerProducts");
+
+const buyerProfiles = document.getElementById("buyerProfiles");
+const searchBuyer = document.getElementById("searchBuyer");
+
+const farmerProfiles = document.getElementById("farmerProfiles");
+const searchFarmer = document.getElementById("searchFarmer");
+
+// Modal elements
+const reviewModal = document.getElementById("reviewModal");
+const reviewModalContent = document.getElementById("reviewModalContent");
+
+// Show login form
+function showLoginForm(role){
+    loginForm.style.display="block";
+    loginUsername.value=""; loginPassword.value="";
+    loginMsg.textContent="";
+    currentRole = role;
+}
+
+// Login / Sign-up
+loginForm.onsubmit = e=>{
+    e.preventDefault();
+    const name = loginUsername.value.trim();
+    const password = loginPassword.value.trim();
+    if(!name || !password){ loginMsg.textContent="Enter all details"; return; }
+
+    if(currentRole==="farmer"){
+        let farmer = farmers.find(f=>f.name===name && f.password===password);
+        if(!farmer){
+            farmers.push({name,password,phone:"",location:"",delivery:"",products:[]});
+            localStorage.setItem("farmers",JSON.stringify(farmers));
+            farmer = farmers.find(f=>f.name===name);
+        }
+        currentUser = farmer;
+        showFarmerDashboard();
+    } else if(currentRole==="buyer"){
+        let buyer = buyers.find(b=>b.name===name && b.password===password);
+        if(!buyer){
+            buyers.push({name,password,phone:"",location:"",delivery:"",products:[]});
+            localStorage.setItem("buyers",JSON.stringify(buyers));
+            buyer = buyers.find(b=>b.name===name);
+        }
+        currentUser = buyer;
+        showBuyerDashboard();
+    } else if(currentRole==="admin"){
+        if(name==="Pratham" && password==="Pratham@20121"){
+            currentUser={name,password};
+            showAdminDashboard();
+        } else { loginMsg.textContent="Wrong admin credentials"; return; }
+    }
+};
+
+// Logout
+function logout(){
+    currentUser=null; currentRole="";
+    loginSection.style.display="block";
+    dashboard.style.display="none";
+    farmerDashboard.style.display="none";
+    buyerDashboard.style.display="none";
+}
+
+// Farmer Dashboard
+function showFarmerDashboard(){
+    loginSection.style.display="none";
+    dashboard.style.display="block";
+    farmerDashboard.style.display="block";
+    buyerDashboard.style.display="none";
+    welcomeText.textContent="🌾 Farmer Dashboard";
+
+    // Fill existing info if exists
+    document.getElementById("farmerName").value=currentUser.name || "";
+    document.getElementById("farmerPhone").value=currentUser.phone || "";
+    document.getElementById("farmerLocation").value=currentUser.location || "";
+    document.getElementById("farmerDelivery").value=currentUser.delivery || "";
+    tempProducts = currentUser.products || [];
+    renderTempProducts();
+
+    renderBuyerProfiles("");
+}
+
+// Buyer Dashboard
+function showBuyerDashboard(){
+    loginSection.style.display="none";
+    dashboard.style.display="block";
+    farmerDashboard.style.display="none";
+    buyerDashboard.style.display="block";
+    welcomeText.textContent="🛒 Buyer Dashboard";
+
+    document.getElementById("buyerName").value=currentUser.name || "";
+    document.getElementById("buyerPhone").value=currentUser.phone || "";
+    document.getElementById("buyerLocation").value=currentUser.location || "";
+    document.getElementById("buyerDelivery").value=currentUser.delivery || "";
+    buyerProductsInput.value=(currentUser.products||[]).join(", ");
+
+    renderFarmerProfiles("");
+}
+
+// Admin Dashboard (view both)
+function showAdminDashboard(){
+    loginSection.style.display="none";
+    dashboard.style.display="block";
+    farmerDashboard.style.display="block";
+    buyerDashboard.style.display="block";
+    welcomeText.textContent="👑 Admin Dashboard";
+
+    renderBuyerProfiles("");
+    renderFarmerProfiles("");
+}
+
+// Add Product for Farmer
+addProdBtn.onclick = ()=>{
+    const name = document.getElementById("prodName").value.trim();
+    const price = document.getElementById("prodPrice").value.trim();
+    const qty = document.getElementById("prodQty").value.trim();
+    const unit = document.getElementById("prodUnit").value.trim();
+    const availableFrom = document.getElementById("prodAvailableFrom").value;
+    const availableTo = document.getElementById("prodAvailableTo").value;
+    const imgFile = document.getElementById("prodImage").files[0];
+    if(!name||!price||!qty) return alert("Enter product name, price, quantity");
+
+    let reader = new FileReader();
+    reader.onload = function(e){
+        tempProducts.push({
+            name, price, qty, unit, 
+            availableFrom, availableTo,
+            img:e.target.result
+        });
+        renderTempProducts();
+    }
+    if(imgFile) reader.readAsDataURL(imgFile);
+    else { 
+        tempProducts.push({
+            name, price, qty, unit, 
+            availableFrom, availableTo,
+            img:""
+        }); 
+        renderTempProducts(); 
+    }
+};
+
+function renderTempProducts(){
+    productList.innerHTML="";
+    tempProducts.forEach((p,i)=>{
+        const div=document.createElement("div");
+        div.className="product-item";
+        div.style.border="1px solid #ddd";
+        div.style.padding="10px";
+        div.style.margin="10px 0";
+        div.style.borderRadius="8px";
+        
+        div.innerHTML=`
+            <strong>${p.name}</strong> - ₹${p.price}/${p.unit} - Qty:${p.qty}<br>
+            ${p.availableFrom && p.availableTo ? `Available: ${p.availableFrom} to ${p.availableTo}<br>` : ''}
+        `;
+        
+        if(p.img) div.innerHTML+=`<img src="${p.img}" style="width:100px;height:100px;border-radius:8px;"><br>`;
+        
+        const btn=document.createElement("button"); 
+        btn.textContent="❌";
+        btn.onclick=()=>{ tempProducts.splice(i,1); renderTempProducts(); }
+        div.appendChild(btn);
+        productList.appendChild(div);
+    });
+}
+
+// Save Farmer Profile
+farmerForm.onsubmit=e=>{
+    e.preventDefault();
+    const name=document.getElementById("farmerName").value.trim();
+    const phone=document.getElementById("farmerPhone").value.trim();
+    const location=document.getElementById("farmerLocation").value.trim();
+    const delivery=document.getElementById("farmerDelivery").value.trim();
+    const idx=farmers.findIndex(f=>f.name===currentUser.name);
+    if(idx!==-1){
+        farmers[idx].phone=phone;
+        farmers[idx].location=location;
+        farmers[idx].delivery=delivery;
+        farmers[idx].products=tempProducts.slice();
+        localStorage.setItem("farmers",JSON.stringify(farmers));
+        tempProducts=[];
+        renderTempProducts();
+        alert("Profile saved!");
+        renderBuyerProfiles("");
+    }
+};
+
+// Save Buyer Profile
+buyerForm.onsubmit=e=>{
+    e.preventDefault();
+    const name=buyerNameInput.value.trim();
+    const phone=buyerPhoneInput.value.trim();
+    const location=buyerLocationInput.value.trim();
+    const delivery=buyerDeliveryInput.value.trim();
+    const products=buyerProductsInput.value.trim().split(",").map(p=>p.trim()).filter(p=>p!=="");
+    if(!name||!phone||!location||!delivery||products.length===0) return alert("Fill all fields");
+    const idx=buyers.findIndex(b=>b.name===currentUser.name);
+    if(idx!==-1){
+        buyers[idx].phone=phone;
+        buyers[idx].location=location;
+        buyers[idx].delivery=delivery;
+        buyers[idx].products=products;
+        localStorage.setItem("buyers",JSON.stringify(buyers));
+        buyerForm.reset();
+        renderFarmerProfiles("");
+        alert("Buyer profile saved!");
+    }
+};
+
+// Render Buyer Profiles
+function renderBuyerProfiles(search=""){
+    buyerProfiles.innerHTML="";
+    let filtered = buyers.filter(b=>b.name.toLowerCase().includes(search.toLowerCase()) || b.products.some(p=>p.toLowerCase().includes(search.toLowerCase())));
+    filtered.forEach((b,i)=>{
+        const div=document.createElement("div");
+        div.className="profile-card";
+        div.innerHTML=`<h3>${b.name}</h3><p>Phone: ${b.phone}</p><p>Location: ${b.location}</p><p>Delivery Zone: ${b.delivery}</p><p>Products: ${b.products.join(", ")}</p>`;
+        if(currentRole==="admin") div.innerHTML+=`<button onclick="deleteBuyer(${i})">Delete</button>`;
+        buyerProfiles.appendChild(div);
+    });
+}
+searchBuyer.oninput=e=>renderBuyerProfiles(e.target.value);
+
+// Render Farmer Profiles
+function renderFarmerProfiles(search=""){
+    farmerProfiles.innerHTML="";
+    let filtered=farmers.filter(f=>f.name.toLowerCase().includes(search.toLowerCase()) || f.products.some(p=>p.name?.toLowerCase().includes(search.toLowerCase())));
+    filtered.forEach((f,i)=>{
+        const div=document.createElement("div");
+        div.className="profile-card";
+        div.innerHTML=`<h3>${f.name}</h3><p>Phone: ${f.phone}</p><p>Location: ${f.location}</p><p>Delivery Zone: ${f.delivery}</p>`;
+        
+        // Display products with availability dates
+        if(f.products && f.products.length>0) {
+            f.products.forEach(p=>{ 
+                div.innerHTML+=`
+                    <div style="border:1px solid #ddd; padding:10px; margin:10px 0; border-radius:8px;">
+                        <p><strong>${p.name}</strong> - ₹${p.price}/${p.unit} - Qty:${p.qty}</p>
+                        ${p.availableFrom && p.availableTo ? `<p>Available: ${p.availableFrom} to ${p.availableTo}</p>` : ''}
+                        ${p.img ? `<img src="${p.img}" style="width:100px;height:100px;border-radius:8px;">` : ""}
+                        <button onclick="showReviews('${f.name}', '${p.name}')">View Reviews</button>
+                        ${currentRole === "buyer" ? `<button onclick="showReviewForm('${f.name}', '${p.name}')">Add Review</button>` : ""}
+                    </div>
+                `; 
+            });
+        }
+        
+        if(currentRole==="admin") div.innerHTML+=`<button onclick="deleteFarmer(${i})">Delete</button>`;
+        farmerProfiles.appendChild(div);
+    });
+}
+
+// Show review form
+function showReviewForm(farmerName, productName) {
+    reviewModalContent.innerHTML = `
+        <h3>Add Review for ${productName} by ${farmerName}</h3>
+        <input type="text" id="reviewerName" placeholder="Your Name" value="${currentUser?.name || ''}">
+        <div class="rating" id="ratingStars">
+            <span data-rating="1">★</span>
+            <span data-rating="2">★</span>
+            <span data-rating="3">★</span>
+            <span data-rating="4">★</span>
+            <span data-rating="5">★</span>
+        </div>
+        <textarea id="reviewText" placeholder="Your Review"></textarea>
+        <button onclick="submitReview('${farmerName}', '${productName}')">Submit Review</button>
+    `;
+    
+    // Add event listeners for rating stars
+    const stars = reviewModalContent.querySelectorAll('.rating span');
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            const rating = this.getAttribute('data-rating');
+            stars.forEach(s => s.classList.remove('active'));
+            for (let i = 0; i < rating; i++) {
+                stars[i].classList.add('active');
+            }
+        });
+    });
+    
+    reviewModal.style.display = "flex";
+}
+
+// Submit review
+function submitReview(farmerName, productName) {
+    const reviewerName = document.getElementById('reviewerName').value.trim();
+    const reviewText = document.getElementById('reviewText').value.trim();
+    const ratingStars = reviewModalContent.querySelectorAll('.rating span.active');
+    const rating = ratingStars.length;
+    
+    if (!reviewerName || !reviewText || rating === 0) {
+        alert('Please fill all fields and provide a rating');
+        return;
+    }
+    
+    const review = {
+        farmerName,
+        productName,
+        reviewerName,
+        reviewText,
+        rating,
+        date: new Date().toISOString().split('T')[0]
+    };
+    
+    reviews.push(review);
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+    
+    alert('Review submitted successfully!');
+    closeModal('reviewModal');
+}
+
+// Show reviews for a product
+function showReviews(farmerName, productName) {
+    const productReviews = reviews.filter(r => 
+        r.farmerName === farmerName && r.productName === productName
+    );
+    
+    reviewModalContent.innerHTML = `<h3>Reviews for ${productName} by ${farmerName}</h3>`;
+    
+    if (productReviews.length === 0) {
+        reviewModalContent.innerHTML += `<p>No reviews yet.</p>`;
+    } else {
+        productReviews.forEach(review => {
+            reviewModalContent.innerHTML += `
+                <div class="review-item">
+                    <p><strong>${review.reviewerName}</strong> 
+                    <span style="color: #ffc107;">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</span></p>
+                    <p>${review.reviewText}</p>
+                    <p><small>${review.date}</small></p>
+                </div>
+            `;
+        });
+    }
+    
+    reviewModal.style.display = "flex";
+}
+
+// Close modal
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = "none";
+}
+
+searchFarmer.oninput=e=>renderFarmerProfiles(e.target.value);
+
+// Delete Functions
+function deleteBuyer(i){ if(confirm("Delete this buyer?")){ buyers.splice(i,1); localStorage.setItem("buyers",JSON.stringify(buyers)); renderBuyerProfiles(""); }}
+function deleteFarmer(i){ if(confirm("Delete this farmer?")){ farmers.splice(i,1); localStorage.setItem("farmers",JSON.stringify(farmers)); renderFarmerProfiles(""); }}
+</script>
+</body>
+</html>
